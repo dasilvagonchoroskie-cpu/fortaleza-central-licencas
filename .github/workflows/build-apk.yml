@@ -18,8 +18,9 @@ env:
   # Impressao digital da chave da Central (a mesma da 2.x que esta no celular).
   CHAVE_ESPERADA: 'ec4063e42cf39327d55029bf99dcbeab51474b843ae1d15195e84f18d03ff9f2'
 
+# Por padrao, so leitura. Quem precisa escrever pede no proprio trabalho.
 permissions:
-  contents: write
+  contents: read
 
 jobs:
   pacote:
@@ -31,7 +32,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - uses: subosito/flutter-action@v2
+      - uses: subosito/flutter-action@1a449444c387b1966244ae4d4f8c696479add0b2 # v2.23.0
         with:
           flutter-version: ${{ env.FLUTTER_VERSION }}
           channel: stable
@@ -84,7 +85,7 @@ jobs:
           distribution: temurin
           java-version: ${{ env.JAVA_VERSION }}
 
-      - uses: subosito/flutter-action@v2
+      - uses: subosito/flutter-action@1a449444c387b1966244ae4d4f8c696479add0b2 # v2.23.0
         if: steps.tem.outputs.app == 'sim'
         with:
           flutter-version: ${{ env.FLUTTER_VERSION }}
@@ -189,7 +190,7 @@ jobs:
           sudo udevadm trigger --name-match=kvm
 
       - name: Abrir a Central no emulador (por cima da 2.3 e do zero)
-        uses: reactivecircus/android-emulator-runner@v2
+        uses: reactivecircus/android-emulator-runner@a421e43855164a8197daf9d8d40fe71c6996bb0d # v2.38.0
         with:
           api-level: 34
           arch: x86_64
@@ -211,13 +212,15 @@ jobs:
     needs: emulador
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
     steps:
       - uses: actions/download-artifact@v4
         with:
           name: central-de-licencas-apk
           path: saida
       - name: Publicar como Release (link direto)
-        uses: softprops/action-gh-release@v2
+        uses: softprops/action-gh-release@3bb12739c298aeb8a4eeaf626c5b8d85266b0e65 # v2.6.2
         with:
           tag_name: apk-mais-recente
           name: Central de Licencas - versao mais recente
@@ -230,6 +233,8 @@ jobs:
     needs: [pacote, central, emulador]
     if: always()
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
     steps:
       - uses: actions/checkout@v4
       - uses: actions/download-artifact@v4
@@ -238,11 +243,19 @@ jobs:
           path: registros
           merge-multiple: true
       - name: Gravar logs/ultima-montagem.txt
+        # Valores de fora entram como variaveis, nunca colados no comando.
+        env:
+          MONTAGEM_NUMERO: ${{ github.run_number }}
+          RAMO: ${{ github.ref_name }}
+          COMMIT: ${{ github.sha }}
+          R_PACOTE: ${{ needs.pacote.result }}
+          R_CENTRAL: ${{ needs.central.result }}
+          R_EMULADOR: ${{ needs.emulador.result }}
         run: |
           mkdir -p logs
           {
-            echo "Montagem ${{ github.run_number }} | branch ${{ github.ref_name }} | commit ${{ github.sha }}"
-            echo "pacote: ${{ needs.pacote.result }} | central: ${{ needs.central.result }} | emulador: ${{ needs.emulador.result }}"
+            echo "Montagem $MONTAGEM_NUMERO | branch $RAMO | commit $COMMIT"
+            echo "pacote: $R_PACOTE | central: $R_CENTRAL | emulador: $R_EMULADOR"
             cat registros/emulador-resumo.txt 2>/dev/null
             echo
             cat registros/pacote.log 2>/dev/null | grep -v "^\s*$" | tail -400
@@ -254,5 +267,5 @@ jobs:
           git config user.name "acoes"
           git config user.email "acoes@local"
           git add logs/ultima-montagem.txt logs/emulador
-          git commit -m "registro da montagem ${{ github.run_number }}" || exit 0
+          git commit -m "registro da montagem $MONTAGEM_NUMERO" || exit 0
           git push || (git pull --rebase && git push) || true
