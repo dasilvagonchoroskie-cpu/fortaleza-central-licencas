@@ -188,10 +188,11 @@ class Central extends ChangeNotifier {
 
   /// Libera o aparelho do pedido. [dias] 0 = vitalicia. [transferir] =
   /// chave de outra licenca do mesmo cliente, que muda para este aparelho.
-  Future<Resposta> aprovar(Pedido p, {int dias = 0, String? transferir}) async {
+  Future<Resposta> aprovar(Pedido p, {int dias = 0, int meses = 0, String? transferir}) async {
     final r = await servidor.post('/admin/pedidos/aprovar', {
       'id': p.id,
       'dias': dias,
+      if (meses > 0) 'meses': meses,
       if (transferir != null) 'transferir': transferir,
     });
     if (r.ok) await Future.wait([carregarPedidos(), carregarLicencas(), carregarApps()]);
@@ -230,6 +231,7 @@ class Central extends ChangeNotifier {
     String whatsapp = '',
     String preco = '',
     int testeDias = 0,
+    int mensalidade = 0,
   }) async {
     final r = await servidor.post('/admin/apps', {
       'id': id,
@@ -238,6 +240,7 @@ class Central extends ChangeNotifier {
       'whatsapp': whatsapp,
       'preco': preco,
       'teste_dias': testeDias,
+      'mensalidade': mensalidade,
     });
     if (r.ok) await carregarApps();
     return r;
@@ -292,6 +295,8 @@ class Central extends ChangeNotifier {
   }
 
   Future<Resposta> prazo(String chave, int dias) => _acaoLicenca('/admin/prazo', {'chave': chave, 'dias': dias});
+  Future<Resposta> prazoEmMeses(String chave, int meses) =>
+      _acaoLicenca('/admin/prazo', {'chave': chave, 'dias': 0, 'meses': meses});
   Future<Resposta> revogar(String chave) => _acaoLicenca('/admin/prazo', {'chave': chave, 'vencer': true});
   Future<Resposta> soltar(String chave) => _acaoLicenca('/admin/soltar', {'chave': chave});
   Future<Resposta> bloquear(String chave, bool bloquear) =>
@@ -314,9 +319,31 @@ class Central extends ChangeNotifier {
 
   Future<Resposta> buscarCopia() => servidor.get('/admin/backup');
 
+  String pixChave = '';
+  String pixNome = '';
+  String pixCidade = '';
+
+  void _lerPix(Resposta r) {
+    pixChave = (r.dados['pix_chave'] ?? '').toString();
+    pixNome = (r.dados['pix_nome'] ?? '').toString();
+    pixCidade = (r.dados['pix_cidade'] ?? '').toString();
+  }
+
+  Future<Resposta> salvarPix(String chave, String nome, String cidade) async {
+    final r = await servidor.post('/admin/ajustes', {'pix_chave': chave, 'pix_nome': nome, 'pix_cidade': cidade});
+    if (r.ok) {
+      _lerPix(r);
+      notifyListeners();
+    }
+    return r;
+  }
+
+  Future<Resposta> comprovante(Pedido p) => servidor.get('/admin/pedidos/comprovante?id=${Uri.encodeQueryComponent(p.id)}');
+
   Future<Resposta> carregarAjustes() async {
     final r = await servidor.get('/admin/ajustes');
     if (r.ok) {
+      _lerPix(r);
       whatsappPadrao = (r.dados['whatsapp_padrao'] ?? '').toString();
       notifyListeners();
     }
