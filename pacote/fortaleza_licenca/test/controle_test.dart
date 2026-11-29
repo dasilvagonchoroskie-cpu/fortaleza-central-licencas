@@ -368,4 +368,28 @@ void main() {
     await c.conferirPrazo();
     expect(c.estado, EstadoLicenca.liberado);
   });
+
+  test('vence com o app aberto e sem internet: bloqueia na hora e continua bloqueado', () async {
+    SharedPreferences.setMockInitialValues(guardada(prazoA));
+    var hora = relogioPadrao;
+    final c = ControleLicenca(
+      configTeste,
+      servidor: ServidorLicenca(transporte: ServidorFalso().transporte),
+      lerIdDoAparelho: () async => 'aparelho-de-teste-a',
+      lerModelo: () async => 'moto',
+      relogio: () => hora,
+    );
+    await c.iniciar();
+    await esperar();
+    expect(c.estado, EstadoLicenca.liberado);
+    await c.conferirPrazo();
+    expect(c.estado, EstadoLicenca.liberado);
+
+    hora = DateTime.utc(2026, 11, 1, 0, 0, 1);
+    await c.conferirPrazo();
+    expect(c.estado, EstadoLicenca.bloqueado);
+    expect(c.situacao, 'vencida');
+    await c.aoVoltarParaOApp();
+    expect(c.estado, EstadoLicenca.bloqueado);
+  });
 }
