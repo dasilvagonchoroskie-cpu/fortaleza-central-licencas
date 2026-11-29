@@ -5,16 +5,16 @@ Starting: Intent { cmp=br.com.fortalezadigitalsecurity.licencas/.MainActivity }
 Status: ok
 LaunchState: COLD
 Activity: br.com.fortalezadigitalsecurity.licencas/.MainActivity
-TotalTime: 4128
-WaitTime: 4133
+TotalTime: 3606
+WaitTime: 3613
 Complete
 Success
 Starting: Intent { cmp=br.com.fortalezadigitalsecurity.licencas/.MainActivity }
 Status: ok
 LaunchState: COLD
 Activity: br.com.fortalezadigitalsecurity.licencas/.MainActivity
-TotalTime: 1945
-WaitTime: 1970
+TotalTime: 3218
+WaitTime: 3263
 Complete
 1-por-cima-da-2.3: ABERTA (processo vivo)
 === 2) instalacao do zero ===
@@ -23,16 +23,16 @@ Starting: Intent { cmp=br.com.fortalezadigitalsecurity.licencas/.MainActivity }
 Status: ok
 LaunchState: COLD
 Activity: br.com.fortalezadigitalsecurity.licencas/.MainActivity
-TotalTime: 1318
-WaitTime: 1321
+TotalTime: 1975
+WaitTime: 1977
 Complete
 2-do-zero: ABERTA (processo vivo)
 Starting: Intent { cmp=br.com.fortalezadigitalsecurity.licencas/.MainActivity }
 Status: ok
 LaunchState: COLD
 Activity: br.com.fortalezadigitalsecurity.licencas/.MainActivity
-TotalTime: 899
-WaitTime: 911
+TotalTime: 1409
+WaitTime: 1438
 Complete
 3-segunda-abertura: ABERTA (processo vivo)
 resultado: OK
