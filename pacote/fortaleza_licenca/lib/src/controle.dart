@@ -178,6 +178,13 @@ class ControleLicenca extends ChangeNotifier {
   /// Venceu com o app aberto: trava na hora, mesmo sem internet. Com
   /// internet, o servidor ainda e consultado (pode ter sido renovada).
   Future<void> conferirPrazo() async {
+    // O servidor ja negou com a tela aberta: quem chama aqui quer travar ja.
+    if (estado == EstadoLicenca.liberado && bloqueioPendente) {
+      bloqueioPendente = false;
+      _bloquear(situacao, motivo);
+      notifyListeners();
+      return;
+    }
     final fim = liberacao?.venceData;
     if (estado != EstadoLicenca.liberado || fim == null || _relogio().isBefore(fim)) return;
     _bloquear('vencida', 'Sua licença venceu. Renove para voltar a usar.');
@@ -408,6 +415,8 @@ class ControleLicenca extends ChangeNotifier {
     await prefs.setString('$_k.motivo', mot);
     if (estado == EstadoLicenca.liberado && silencioso) {
       bloqueioPendente = true;
+      situacao = sit;
+      motivo = mot;
     } else {
       _bloquear(sit, mot);
     }
