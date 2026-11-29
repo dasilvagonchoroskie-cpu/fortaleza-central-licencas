@@ -13,6 +13,20 @@ import 'textos.dart';
 /// Caminho principal, sem chave: nome + WhatsApp -> Pedir liberacao ->
 /// aparece o codigo de verificacao e o botao do WhatsApp de quem vende.
 /// Quando a Central libera, o app abre sozinho (a tela fica perguntando).
+/// Abre a pagina de assinatura no navegador. false = nao deu.
+Future<bool> abrirAssinatura(ControleLicenca c) async {
+  final link = c.linkAssinatura;
+  if (link == null) return false;
+  try {
+    return await launchUrl(link, mode: LaunchMode.externalApplication);
+  } catch (_) {
+    return false;
+  }
+}
+
+/// Texto em reais a partir de centavos.
+String reais(int centavos) => 'R\$ ${(centavos / 100).toStringAsFixed(2).replaceAll('.', ',')}';
+
 class TelaLiberacao extends StatefulWidget {
   const TelaLiberacao({super.key, required this.controle, required this.icone});
 
@@ -292,6 +306,16 @@ class _TelaLiberacaoState extends State<TelaLiberacao> with WidgetsBindingObserv
     return _Cartao(
       titulo: 'Pedir liberação',
       children: [
+        if (c.linkAssinatura != null) ...[
+          FilledButton.icon(
+            onPressed: () => abrirAssinatura(c),
+            icon: const Icon(Icons.pix),
+            label: Text('Assinar: ${reais(c.infoApp.mensalidade)} por mês'),
+          ),
+          const SizedBox(height: 6),
+          const Text('Pague por Pix no site e envie o comprovante. Ou peça a liberação abaixo.', textAlign: TextAlign.center),
+          const SizedBox(height: 14),
+        ],
         if (preco.isNotEmpty) ...[
           Text('Valor: $preco', style: tema.textTheme.titleMedium),
           const SizedBox(height: 10),
