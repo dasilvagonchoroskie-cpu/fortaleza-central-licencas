@@ -12,6 +12,24 @@ class Avisos {
 
   static const MethodChannel _canal = MethodChannel('central/avisos');
 
+  /// Texto com o estado do vigia (ligado, notificacao liberada, ultima conferencia).
+  static Future<String> diagnostico({bool ativo = true}) async {
+    if (!ativo) return 'O aviso não roda neste ambiente.';
+    try {
+      return (await _canal.invokeMethod<String>('diagnostico')) ?? 'Sem resposta do vigia.';
+    } catch (_) {
+      return 'Não consegui falar com o vigia deste celular.';
+    }
+  }
+
+  /// Abre as configuracoes de notificacao do aviso de pedido (pop-up e som).
+  static Future<void> abrirConfiguracao({bool ativo = true}) async {
+    if (!ativo) return;
+    try {
+      await _canal.invokeMethod<void>('abrirConfigNotificacao');
+    } catch (_) {}
+  }
+
   static Future<void> configurar({
     required String servidor,
     required String senha,
