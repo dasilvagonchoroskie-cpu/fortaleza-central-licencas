@@ -342,4 +342,30 @@ void main() {
       expect(c.erro, contains('não serve'));
     });
   });
+
+  test('hora do servidor corrige data adiantada guardada antes', () async {
+    SharedPreferences.setMockInitialValues({
+      ...guardada(vitaliciaA),
+      'fds_licenca.meufrete.maior_data': '${relogioPadrao.add(const Duration(days: 40)).millisecondsSinceEpoch}',
+    });
+    final c = novoControle(ServidorFalso()..responder('/v2/status', liberada(vitaliciaA)));
+    await c.iniciar();
+    await esperar();
+    expect(c.estado, EstadoLicenca.liberado);
+    expect(c.serieHoraServidor, 1);
+    expect(c.horaDoServidor, relogioPadrao);
+
+    // Depois da correcao, abre de novo sem internet.
+    final depois = novoControle(ServidorFalso());
+    await depois.iniciar();
+    expect(depois.estado, EstadoLicenca.liberado);
+  });
+
+  test('conferirPrazo nao derruba quem tem licenca vitalicia', () async {
+    SharedPreferences.setMockInitialValues(guardada(vitaliciaA));
+    final c = novoControle(ServidorFalso());
+    await c.iniciar();
+    await c.conferirPrazo();
+    expect(c.estado, EstadoLicenca.liberado);
+  });
 }
