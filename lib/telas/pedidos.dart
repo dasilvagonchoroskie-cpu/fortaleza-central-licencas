@@ -329,7 +329,7 @@ class _FolhaLiberarState extends State<FolhaLiberar> {
             const SizedBox(height: 16),
           ],
           if (p.meses > 0) ...[
-            Text('Cliente pagou ${p.meses} mês(es): ${emReais(p.valor)}. Confira no seu banco antes de liberar.'),
+            Text('Cliente informou pagamento de ${p.meses} mês(es): ${emReais(p.valor)}. Confira no seu banco antes de liberar.'),
             const SizedBox(height: 8),
             ContadorMeses(meses: _meses, aoMudar: (v) => setState(() => _meses = v)),
             const Text('Soma com os dias que ainda sobram.', textAlign: TextAlign.center),
