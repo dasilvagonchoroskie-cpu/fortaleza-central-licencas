@@ -392,4 +392,23 @@ void main() {
     await c.aoVoltarParaOApp();
     expect(c.estado, EstadoLicenca.bloqueado);
   });
+
+  test('servidor diz vencida com o app aberto: conferirPrazo trava; renovou, libera', () async {
+    SharedPreferences.setMockInitialValues(guardada(vitaliciaA));
+    final s = ServidorFalso()..responder('/v2/status', negada(situacao: 'vencida', motivo: 'Sua licença venceu.'));
+    final c = novoControle(s);
+    await c.iniciar();
+    await c.conferirAgora(silencioso: true);
+    expect(c.bloqueioPendente, isTrue);
+    await c.conferirPrazo();
+    expect(c.estado, EstadoLicenca.bloqueado);
+    expect(c.situacao, 'vencida');
+    expect(c.motivo, 'Sua licença venceu.');
+
+    s.passarAResponder('/v2/status', liberada(vitaliciaA));
+    await c.conferirAgora(silencioso: true);
+    expect(c.estado, EstadoLicenca.liberado);
+    await c.conferirPrazo();
+    expect(c.estado, EstadoLicenca.liberado);
+  });
 }
