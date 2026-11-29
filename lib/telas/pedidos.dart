@@ -1,3 +1,5 @@
+import 'dart:convert';
+
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
@@ -80,6 +82,13 @@ class _CartaoPedido extends StatelessWidget {
           if (p.whatsapp.isNotEmpty) Info('WhatsApp', whatsappLegivel(p.whatsapp)),
           if (p.modelo.isNotEmpty) Info('Celular', p.modelo),
           Info('Aparelho', p.aparelho),
+          if (p.meses > 0) Info('Assinatura', '${p.meses} mês(es) · ${emReais(p.valor)}'),
+          if (p.temComprovante)
+            OutlinedButton.icon(
+              onPressed: () => verComprovante(context, p),
+              icon: const Icon(Icons.receipt_long),
+              label: const Text('Ver comprovante'),
+            ),
           const SizedBox(height: 10),
           Container(
             padding: const EdgeInsets.symmetric(vertical: 10),
@@ -264,6 +273,7 @@ class _FolhaLiberarState extends State<FolhaLiberar> {
   static const _prazos = <int, String>{0: 'Vitalícia', 30: '30 dias', 60: '60 dias', 90: '90 dias', 180: '6 meses', 365: '1 ano'};
 
   int _dias = 0;
+  late int _meses = widget.pedido.meses;
   String? _transferir;
   bool _liberando = false;
 
@@ -271,7 +281,7 @@ class _FolhaLiberarState extends State<FolhaLiberar> {
 
   Future<void> _confirmar() async {
     setState(() => _liberando = true);
-    final r = await context.read<Central>().aprovar(p, dias: _dias, transferir: _transferir);
+    final r = await context.read<Central>().aprovar(p, dias: _meses > 0 ? 0 : _dias, meses: _meses, transferir: _transferir);
     if (mounted) Navigator.of(context).pop(r);
   }
 
@@ -318,7 +328,12 @@ class _FolhaLiberarState extends State<FolhaLiberar> {
             ),
             const SizedBox(height: 16),
           ],
-          if (_transferir == null) ...[
+          if (p.meses > 0) ...[
+            Text('Cliente pagou ${p.meses} mês(es): ${emReais(p.valor)}. Confira no seu banco antes de liberar.'),
+            const SizedBox(height: 8),
+            ContadorMeses(meses: _meses, aoMudar: (v) => setState(() => _meses = v)),
+            const Text('Soma com os dias que ainda sobram.', textAlign: TextAlign.center),
+          ] else if (_transferir == null) ...[
             Text('Prazo', style: tema.textTheme.titleSmall),
             const SizedBox(height: 8),
             Wrap(
@@ -328,14 +343,25 @@ class _FolhaLiberarState extends State<FolhaLiberar> {
                 for (final e in _prazos.entries)
                   ChoiceChip(
                     label: Text(e.value),
-                    selected: _dias == e.key,
-                    onSelected: (_) => setState(() => _dias = e.key),
+                    selected: _meses == 0 && _dias == e.key,
+                    onSelected: (_) => setState(() {
+                      _dias = e.key;
+                      _meses = 0;
+                    }),
                   ),
+                ChoiceChip(
+                  label: const Text('Escolher meses'),
+                  selected: _meses > 0,
+                  onSelected: (_) => setState(() => _meses = 1),
+                ),
               ],
             ),
+            if (_meses > 0) ContadorMeses(meses: _meses, aoMudar: (v) => setState(() => _meses = v)),
             const SizedBox(height: 6),
             Text(
-              _dias == 0
+              _meses > 0
+                  ? 'Soma com os dias que ainda sobram.'
+                  : _dias == 0
                   ? 'Pagou tudo: vale para sempre neste celular. Ainda dá para bloquear ou transferir pela Central.'
                   : 'Vale ${_prazos[_dias]}. Antes de vencer, estique o prazo em Licenças quando ele pagar; '
                       'o app renova sozinho.',
@@ -354,4 +380,34 @@ class _FolhaLiberarState extends State<FolhaLiberar> {
       ),
     );
   }
+}
+
+/// Mostra a foto do comprovante enviado pelo site.
+Future<void> verComprovante(BuildContext context, Pedido p) async {
+  final r = await context.read<Central>().comprovante(p);
+  if (!context.mounted) return;
+  if (!r.ok) {
+    avisar(context, r.motivo, erro: true);
+    return;
+  }
+  await showDialog<void>(
+    context: context,
+    builder: (ctx) => Dialog(
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Flexible(
+            child: InteractiveViewer(
+              maxScale: 5,
+              child: Image.memory(
+                base64Decode((r.dados['dados'] ?? '').toString()),
+                errorBuilder: (_, _, _) => const Padding(padding: EdgeInsets.all(24), child: Text('Não consegui abrir a imagem.')),
+              ),
+            ),
+          ),
+          TextButton(onPressed: () => Navigator.pop(ctx), child: const Text('Fechar')),
+        ],
+      ),
+    ),
+  );
 }
