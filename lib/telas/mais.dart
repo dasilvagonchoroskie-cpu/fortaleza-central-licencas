@@ -157,6 +157,29 @@ class _TelaMaisState extends State<TelaMais> {
                   label: const Text('Deixar o aviso mais firme (bateria)'),
                 ),
                 const SizedBox(height: 8),
+                OutlinedButton.icon(
+                  onPressed: () async {
+                    final texto = await c.diagnosticoAviso();
+                    if (!context.mounted) return;
+                    await showDialog<void>(
+                      context: context,
+                      builder: (ctx) => AlertDialog(
+                        title: const Text('Estado do vigia'),
+                        content: SingleChildScrollView(child: SelectableText(texto)),
+                        actions: [
+                          TextButton(
+                            onPressed: () => c.abrirConfigNotificacao(),
+                            child: const Text('Config. de notificação'),
+                          ),
+                          TextButton(onPressed: () => Navigator.of(ctx).pop(), child: const Text('Fechar')),
+                        ],
+                      ),
+                    );
+                  },
+                  icon: const Icon(Icons.fact_check_outlined),
+                  label: const Text('Ver o estado do vigia'),
+                ),
+                const SizedBox(height: 8),
                 Text(
                   'Enquanto estiver ligado, aparece um aviso fixo discreto "Vigiando pedidos" — é ele que mantém a Central atenta. '
                   'Se os avisos não chegarem, toque em "Testar o aviso agora" e permita a notificação; e em "bateria", escolha Não otimizar.',
