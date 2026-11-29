@@ -102,6 +102,11 @@ class ControleLicenca extends ChangeNotifier {
   /// uso: nao derruba a tela no meio do trabalho, trava na proxima abertura.
   bool bloqueioPendente = false;
 
+  /// Ultima hora informada pelo servidor. A serie muda a cada resposta nova,
+  /// para o app saber quando acertar o proprio relogio.
+  DateTime? horaDoServidor;
+  int serieHoraServidor = 0;
+
   bool _avisoLiberado = false;
   SharedPreferences? _prefs;
   Future<void>? _iniciando;
@@ -168,6 +173,16 @@ class ControleLicenca extends ChangeNotifier {
       conferindo = false;
       notifyListeners();
     }
+  }
+
+  /// Venceu com o app aberto: trava na hora, mesmo sem internet. Com
+  /// internet, o servidor ainda e consultado (pode ter sido renovada).
+  Future<void> conferirPrazo() async {
+    final fim = liberacao?.venceData;
+    if (estado != EstadoLicenca.liberado || fim == null || _relogio().isBefore(fim)) return;
+    _bloquear('vencida', 'Sua licença venceu. Renove para voltar a usar.');
+    notifyListeners();
+    await conferirAgora(silencioso: true);
   }
 
   /// O app voltou para a frente: renova se ja passou da hora.
@@ -334,7 +349,13 @@ class ControleLicenca extends ChangeNotifier {
     }
 
     final agoraServidor = r.agoraServidor;
-    if (agoraServidor != null) await _anotarData(agoraServidor);
+    if (agoraServidor != null) {
+      // A hora do servidor manda: corrige ate uma data adiantada guardada antes.
+      horaDoServidor = agoraServidor;
+      serieHoraServidor++;
+      _maiorData = null;
+      await _anotarData(agoraServidor);
+    }
     contatoWhatsapp = r.contatoWhatsapp;
     final app = r.app;
     if (app != null) infoApp = app;
