@@ -68,6 +68,7 @@ class _CartaoApp extends StatelessWidget {
           Info('Licenças', '${a.chaves}'),
           Info('Teste grátis', a.testeDias > 0 ? '${a.testeDias} dias' : 'não tem'),
           Info('Preço', a.preco.isEmpty ? 'não informado' : a.preco),
+          if (a.mensalidade > 0) Info('Mensalidade', emReais(a.mensalidade)),
           Info('WhatsApp de venda',
               a.whatsapp.isEmpty ? 'o padrão (${c.whatsappPadrao.isEmpty ? 'Mais › Ajustes' : whatsappLegivel(c.whatsappPadrao)})' : whatsappLegivel(a.whatsapp)),
           Info('Link do APK', a.link.isEmpty ? 'sem link — o APK vai à parte' : a.link),
@@ -135,6 +136,7 @@ class _FormularioAppState extends State<FormularioApp> {
   late final TextEditingController _whatsapp;
   late final TextEditingController _preco;
   late final TextEditingController _teste;
+  late final TextEditingController _mensalidade;
   bool _salvando = false;
 
   bool get _editando => widget.app != null;
@@ -149,11 +151,13 @@ class _FormularioAppState extends State<FormularioApp> {
     _whatsapp = TextEditingController(text: (a == null || a.whatsapp.isEmpty) ? '' : whatsappLegivel(a.whatsapp));
     _preco = TextEditingController(text: a?.preco ?? '');
     _teste = TextEditingController(text: (a == null || a.testeDias == 0) ? '' : '${a.testeDias}');
+    _mensalidade = TextEditingController(
+        text: (a == null || a.mensalidade == 0) ? '' : (a.mensalidade / 100).toStringAsFixed(2).replaceAll('.', ','));
   }
 
   @override
   void dispose() {
-    for (final c in [_id, _nome, _link, _whatsapp, _preco, _teste]) {
+    for (final c in [_id, _nome, _link, _whatsapp, _preco, _teste, _mensalidade]) {
       c.dispose();
     }
     super.dispose();
@@ -167,6 +171,8 @@ class _FormularioAppState extends State<FormularioApp> {
     final link = _link.text.trim();
     final fone = whatsappNormalizado(_whatsapp.text);
     final teste = int.tryParse(_teste.text.trim().isEmpty ? '0' : _teste.text.trim());
+    final textoMes = _mensalidade.text.trim().replaceAll(',', '.');
+    final mes = textoMes.isEmpty ? 0.0 : double.tryParse(textoMes);
     String? erro;
     if (id.isEmpty || nome.isEmpty) erro = 'Preencha o apelido e o nome.';
     if (erro == null && link.isNotEmpty && !link.toLowerCase().startsWith('https://')) {
@@ -174,12 +180,13 @@ class _FormularioAppState extends State<FormularioApp> {
     }
     if (erro == null && fone == null) erro = 'WhatsApp de venda estranho. Use DDD + número ou deixe em branco.';
     if (erro == null && (teste == null || teste < 0 || teste > 90)) erro = 'Teste grátis: de 0 a 90 dias.';
+    if (erro == null && (mes == null || mes < 0 || mes > 10000)) erro = 'Mensalidade: use só o valor, ex.: 39,90.';
     if (erro != null) {
       avisar(context, erro, erro: true);
       return;
     }
     setState(() => _salvando = true);
-    final r = await c.salvarApp(id: id, nome: nome, link: link, whatsapp: fone ?? '', preco: _preco.text.trim(), testeDias: teste ?? 0);
+    final r = await c.salvarApp(id: id, nome: nome, link: link, whatsapp: fone ?? '', preco: _preco.text.trim(), testeDias: teste ?? 0, mensalidade: ((mes ?? 0) * 100).round());
     if (!mounted) return;
     setState(() => _salvando = false);
     if (!r.ok) {
@@ -240,6 +247,12 @@ class _FormularioAppState extends State<FormularioApp> {
               dica: '0',
               ajuda: 'Com dias aqui, o cliente libera sozinho um teste de graça (uma vez por celular). Vazio ou 0 = sem teste.',
             ),
+          ),
+          const SizedBox(height: 12),
+          TextField(
+            controller: _mensalidade,
+            keyboardType: const TextInputType.numberWithOptions(decimal: true),
+            decoration: campo('Mensalidade em R\$ (assinatura pelo site)', dica: '39,90', ajuda: 'Vazio = sem assinatura pelo site.'),
           ),
           const SizedBox(height: 20),
           FilledButton.icon(
