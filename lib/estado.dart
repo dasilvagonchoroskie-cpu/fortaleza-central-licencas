@@ -138,6 +138,12 @@ class Central extends ChangeNotifier {
   /// Mostra uma notificacao de teste. false = permissao de notificacao negada.
   Future<bool> testarAviso() => Avisos.testar(ativo: usarAvisos);
 
+  /// Estado do vigia em texto simples (para a tela Mais).
+  Future<String> diagnosticoAviso() => Avisos.diagnostico(ativo: usarAvisos);
+
+  /// Abre a configuracao de notificacao do aviso de pedido no Android.
+  Future<void> abrirConfigNotificacao() => Avisos.abrirConfiguracao(ativo: usarAvisos);
+
   /// Abre a tela do Android para liberar o monitor da economia de bateria.
   Future<void> pedirIsencaoBateria() => Avisos.pedirIsencaoBateria(ativo: usarAvisos);
 
