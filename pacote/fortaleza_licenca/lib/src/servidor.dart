@@ -109,13 +109,14 @@ class PedidoLiberacao {
 
 /// O que o servidor conta sobre o app (nome, preco e teste gratis).
 class InfoApp {
-  const InfoApp({this.nome = '', this.preco = '', this.testeDias = 0, this.link = ''});
+  const InfoApp({this.nome = '', this.preco = '', this.testeDias = 0, this.link = '', this.mensalidade = 0});
 
   factory InfoApp.deJson(Map<String, dynamic> j) => InfoApp(
         nome: (j['nome'] ?? '').toString(),
         preco: (j['preco'] ?? '').toString(),
         testeDias: int.tryParse((j['teste_dias'] ?? '0').toString()) ?? 0,
         link: (j['link'] ?? '').toString(),
+        mensalidade: int.tryParse((j['mensalidade'] ?? '0').toString()) ?? 0,
       );
 
   final String nome;
@@ -123,7 +124,11 @@ class InfoApp {
   final int testeDias;
   final String link;
 
-  Map<String, dynamic> paraJson() => {'nome': nome, 'preco': preco, 'teste_dias': testeDias, 'link': link};
+  /// Centavos por mes (0 = sem assinatura pelo site).
+  final int mensalidade;
+
+  Map<String, dynamic> paraJson() =>
+      {'nome': nome, 'preco': preco, 'teste_dias': testeDias, 'link': link, 'mensalidade': mensalidade};
 }
 
 /// Retrato da situacao deste aparelho, como o servidor respondeu.
