@@ -1,4 +1,4 @@
-Montagem 33 | branch main | commit e84f63084a3ebc7efee26ff503caa02f3bd63ff2
+Montagem 36 | branch main | commit 72902c1c4f3cf99fa107db20cbba937eee27ce60
 pacote: success | central: success | emulador: success
 Android 14
 === 1) 2.3 e depois 3.0 por cima ===
@@ -7,16 +7,16 @@ Starting: Intent { cmp=br.com.fortalezadigitalsecurity.licencas/.MainActivity }
 Status: ok
 LaunchState: COLD
 Activity: br.com.fortalezadigitalsecurity.licencas/.MainActivity
-TotalTime: 4791
-WaitTime: 4823
+TotalTime: 5479
+WaitTime: 5494
 Complete
 Success
 Starting: Intent { cmp=br.com.fortalezadigitalsecurity.licencas/.MainActivity }
 Status: ok
 LaunchState: COLD
 Activity: br.com.fortalezadigitalsecurity.licencas/.MainActivity
-TotalTime: 2054
-WaitTime: 2058
+TotalTime: 2723
+WaitTime: 2750
 Complete
 1-por-cima-da-2.3: ABERTA (processo vivo)
 === 2) instalacao do zero ===
@@ -25,16 +25,16 @@ Starting: Intent { cmp=br.com.fortalezadigitalsecurity.licencas/.MainActivity }
 Status: ok
 LaunchState: COLD
 Activity: br.com.fortalezadigitalsecurity.licencas/.MainActivity
-TotalTime: 1301
-WaitTime: 1318
+TotalTime: 1820
+WaitTime: 1834
 Complete
 2-do-zero: ABERTA (processo vivo)
 Starting: Intent { cmp=br.com.fortalezadigitalsecurity.licencas/.MainActivity }
 Status: ok
 LaunchState: COLD
 Activity: br.com.fortalezadigitalsecurity.licencas/.MainActivity
-TotalTime: 908
-WaitTime: 919
+TotalTime: 1802
+WaitTime: 1804
 Complete
 3-segunda-abertura: ABERTA (processo vivo)
 resultado: OK
@@ -114,7 +114,7 @@ Try `flutter pub outdated` for more information.
 Upgrading analysis_options.yaml to exclude build and platform directories.
 === analise do pacote ===
 Analyzing fortaleza_licenca...                                  
-No issues found! (ran in 8.9s)
+No issues found! (ran in 7.8s)
 === testes do pacote ===
 ::group::✅ Passing tests
 ✅ /home/runner/work/fortaleza-central-licencas/fortaleza-central-licencas/pacote/fortaleza_licenca/test/textos_e_assinatura_test.dart: codigo do aparelho (igual ao taximetro desde a versao 1) mesma conta do taximetro: o codigo de quem ja usa nao muda
@@ -135,8 +135,8 @@ No issues found! (ran in 8.9s)
 ✅ /home/runner/work/fortaleza-central-licencas/fortaleza-central-licencas/pacote/fortaleza_licenca/test/controle_test.dart: pedido com nome ou WhatsApp ruim nem vai ao servidor
 ✅ /home/runner/work/fortaleza-central-licencas/fortaleza-central-licencas/pacote/fortaleza_licenca/test/textos_e_assinatura_test.dart: assinatura liberacao nova nao vale em outro aparelho, outro app ou adulterada
 ✅ /home/runner/work/fortaleza-central-licencas/fortaleza-central-licencas/pacote/fortaleza_licenca/test/textos_e_assinatura_test.dart: assinatura assinatura de outra chave (ex.: um servidor falso) nao vale
-✅ /home/runner/work/fortaleza-central-licencas/fortaleza-central-licencas/pacote/fortaleza_licenca/test/textos_e_assinatura_test.dart: assinatura lixo no lugar da assinatura nao quebra
 ✅ /home/runner/work/fortaleza-central-licencas/fortaleza-central-licencas/pacote/fortaleza_licenca/test/controle_test.dart: liberado abre SEM internet e nao pergunta de novo antes de 6 horas
+✅ /home/runner/work/fortaleza-central-licencas/fortaleza-central-licencas/pacote/fortaleza_licenca/test/textos_e_assinatura_test.dart: assinatura lixo no lugar da assinatura nao quebra
 ✅ /home/runner/work/fortaleza-central-licencas/fortaleza-central-licencas/pacote/fortaleza_licenca/test/textos_e_assinatura_test.dart: assinatura guarda e le de volta igualzinho
 ✅ /home/runner/work/fortaleza-central-licencas/fortaleza-central-licencas/pacote/fortaleza_licenca/test/controle_test.dart: depois de 6 horas, renova em silencio (sem atrapalhar)
 ✅ /home/runner/work/fortaleza-central-licencas/fortaleza-central-licencas/pacote/fortaleza_licenca/test/controle_test.dart: sem internet na renovacao: continua liberado
@@ -240,7 +240,7 @@ Changed 67 dependencies!
 Try `flutter pub outdated` for more information.
 === analise da Central ===
 Analyzing fortaleza-central-licencas...                         
-No issues found! (ran in 9.2s)
+No issues found! (ran in 8.6s)
 === testes da Central ===
 ::group::✅ Passing tests
 ✅ textos WhatsApp
@@ -254,7 +254,7 @@ No issues found! (ran in 9.2s)
 ✅ tela de pedidos: ve o codigo, escolhe 30 dias e libera
 ::endgroup::
 🎉 9 tests passed.
-=== compilacao (codigo 1033) ===
+=== compilacao (codigo 1036) ===
 Running Gradle task 'assembleRelease'...                        
 Loading package information...                                                  
 Loading local repository...                                                     
@@ -356,7 +356,7 @@ Installing CMake 3.22.1 in /usr/local/lib/android/sdk/cmake/3.22.1
 "Install CMake 3.22.1 v.3.22.1" complete.
 "Install CMake 3.22.1 v.3.22.1" finished.
 Caught exception: Already watching path: /home/runner/work/fortaleza-central-licencas/fortaleza-central-licencas/android
-Running Gradle task 'assembleRelease'...                          293.3s
+Running Gradle task 'assembleRelease'...                          282.2s
 ✓ Built build/app/outputs/flutter-apk/app-release.apk (24.8MB)
-package: name='br.com.fortalezadigitalsecurity.licencas' versionCode='1033' versionName='3.1.0' platformBuildVersionName='16' platformBuildVersionCode='36' compileSdkVersion='36' compileSdkVersionCodename='16'
+package: name='br.com.fortalezadigitalsecurity.licencas' versionCode='1036' versionName='3.1.0' platformBuildVersionName='16' platformBuildVersionCode='36' compileSdkVersion='36' compileSdkVersionCodename='16'
 Chave e pacote conferidos: instala por cima da Central 2.x.
