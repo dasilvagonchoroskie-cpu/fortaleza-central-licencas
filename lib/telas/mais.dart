@@ -18,6 +18,9 @@ class TelaMais extends StatefulWidget {
 
 class _TelaMaisState extends State<TelaMais> {
   final _whatsapp = TextEditingController();
+  final _pixChave = TextEditingController();
+  final _pixNome = TextEditingController();
+  final _pixCidade = TextEditingController();
   final _nova = TextEditingController();
   final _repete = TextEditingController();
   late final TextEditingController _endereco;
@@ -31,13 +34,20 @@ class _TelaMaisState extends State<TelaMais> {
     final c = context.read<Central>();
     _endereco = TextEditingController(text: c.servidor.endereco);
     c.carregarAjustes().then((_) {
-      if (mounted && _whatsapp.text.isEmpty) _whatsapp.text = whatsappLegivel(c.whatsappPadrao);
+      if (!mounted) return;
+      if (_whatsapp.text.isEmpty) _whatsapp.text = whatsappLegivel(c.whatsappPadrao);
+      if (_pixChave.text.isEmpty) _pixChave.text = c.pixChave;
+      if (_pixNome.text.isEmpty) _pixNome.text = c.pixNome;
+      if (_pixCidade.text.isEmpty) _pixCidade.text = c.pixCidade;
     });
   }
 
   @override
   void dispose() {
     _whatsapp.dispose();
+    _pixChave.dispose();
+    _pixNome.dispose();
+    _pixCidade.dispose();
     _nova.dispose();
     _repete.dispose();
     _endereco.dispose();
@@ -54,6 +64,12 @@ class _TelaMaisState extends State<TelaMais> {
     final r = await c.salvarWhatsappPadrao(fone);
     if (!mounted) return;
     avisar(context, r.ok ? 'WhatsApp padrão salvo.' : r.motivo, erro: !r.ok);
+  }
+
+  Future<void> _salvarPix() async {
+    final r = await context.read<Central>().salvarPix(_pixChave.text.trim(), _pixNome.text.trim(), _pixCidade.text.trim());
+    if (!mounted) return;
+    avisar(context, r.ok ? 'Pix salvo.' : r.motivo, erro: !r.ok);
   }
 
   Future<void> _buscarCopia() async {
@@ -161,6 +177,22 @@ class _TelaMaisState extends State<TelaMais> {
               TextField(controller: _whatsapp, keyboardType: TextInputType.phone, decoration: campo('WhatsApp', dica: 'Ex.: 64 99999-8888')),
               const SizedBox(height: 10),
               OutlinedButton(onPressed: _salvarWhatsapp, child: const Text('Salvar WhatsApp padrão')),
+            ],
+          ),
+        ),
+        Cartao(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              Text('Pix das assinaturas', style: titulo()),
+              const SizedBox(height: 4),
+              Text('Aparece na página de assinatura. Telefone vai com +55. Confira antes de salvar.', style: dica),
+              const SizedBox(height: 12),
+              TextField(controller: _pixChave, autocorrect: false, decoration: campo('Chave Pix')),
+              const SizedBox(height: 10),
+              TextField(controller: _pixNome, maxLength: 25, decoration: campo('Nome de quem recebe')),
+              TextField(controller: _pixCidade, maxLength: 15, decoration: campo('Cidade')),
+              OutlinedButton(onPressed: _salvarPix, child: const Text('Salvar Pix')),
             ],
           ),
         ),

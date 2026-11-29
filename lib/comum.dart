@@ -274,3 +274,38 @@ class Info extends StatelessWidget {
     );
   }
 }
+
+/// Centavos em reais, ex.: R$ 39,90.
+String emReais(int centavos) => 'R\$ ${(centavos / 100).toStringAsFixed(2).replaceAll('.', ',')}';
+
+/// Escolha de meses: menos na esquerda, mais na direita.
+class ContadorMeses extends StatelessWidget {
+  const ContadorMeses({super.key, required this.meses, required this.aoMudar});
+
+  final int meses;
+  final ValueChanged<int> aoMudar;
+
+  @override
+  Widget build(BuildContext context) {
+    return Row(
+      mainAxisAlignment: MainAxisAlignment.center,
+      children: [
+        IconButton.filledTonal(
+          tooltip: 'Menos um mês',
+          onPressed: meses > 1 ? () => aoMudar(meses - 1) : null,
+          icon: const Icon(Icons.remove),
+        ),
+        SizedBox(
+          width: 120,
+          child: Text(meses == 1 ? '1 mês' : '$meses meses',
+              textAlign: TextAlign.center, style: Theme.of(context).textTheme.titleLarge),
+        ),
+        IconButton.filledTonal(
+          tooltip: 'Mais um mês',
+          onPressed: meses < 12 ? () => aoMudar(meses + 1) : null,
+          icon: const Icon(Icons.add),
+        ),
+      ],
+    );
+  }
+}

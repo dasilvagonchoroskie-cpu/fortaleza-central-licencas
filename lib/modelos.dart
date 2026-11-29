@@ -13,6 +13,7 @@ class AppCadastrado {
     this.whatsapp = '',
     this.preco = '',
     this.testeDias = 0,
+    this.mensalidade = 0,
     this.chaves = 0,
     this.pendentes = 0,
   });
@@ -24,6 +25,7 @@ class AppCadastrado {
         whatsapp: _t(j['whatsapp']),
         preco: _t(j['preco']),
         testeDias: _n(j['teste_dias']),
+        mensalidade: _n(j['mensalidade']),
         chaves: _n(j['chaves']),
         pendentes: _n(j['pendentes']),
       );
@@ -34,6 +36,7 @@ class AppCadastrado {
   final String whatsapp;
   final String preco;
   final int testeDias;
+  final int mensalidade;
   final int chaves;
   final int pendentes;
 }
@@ -126,6 +129,9 @@ class Pedido {
     this.licenca = '',
     this.nesteAparelho,
     this.outras = const [],
+    this.meses = 0,
+    this.valor = 0,
+    this.temComprovante = false,
   });
 
   factory Pedido.deJson(Map<String, dynamic> j) {
@@ -145,6 +151,9 @@ class Pedido {
       criadoEm: _t(j['criado_em']),
       atualizadoEm: _t(j['atualizado_em']),
       licenca: _t(j['licenca']),
+      meses: _n(j['meses']),
+      valor: _n(j['valor']),
+      temComprovante: j['tem_comprovante'] == true,
       nesteAparelho: neste is Map<String, dynamic> ? LicencaAdmin.deJson(neste) : null,
       outras: outras is List ? outras.whereType<Map<String, dynamic>>().map(LicencaAdmin.deJson).toList() : const [],
     );
@@ -167,6 +176,11 @@ class Pedido {
 
   /// Licencas do MESMO cliente (mesmo WhatsApp) em outros aparelhos.
   final List<LicencaAdmin> outras;
+
+  /// Assinatura paga pelo site: meses, total em centavos e comprovante.
+  final int meses;
+  final int valor;
+  final bool temComprovante;
 
   bool get pendente => status == 'pendente';
   bool get aprovado => status == 'aprovado';
