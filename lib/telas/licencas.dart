@@ -134,6 +134,7 @@ class _CartaoLicenca extends StatelessWidget {
                 tooltip: 'Ações',
                 onSelected: (v) => _acao(context, v),
                 itemBuilder: (_) => [
+                  const PopupMenuItem(value: 'meses', child: Text('Esticar por meses')),
                   const PopupMenuItem(value: '+30', child: Text('Esticar 30 dias')),
                   const PopupMenuItem(value: '+15', child: Text('Esticar 15 dias')),
                   if (!l.vitalicia) const PopupMenuItem(value: 'vitalicia', child: Text('Tornar vitalícia')),
@@ -182,6 +183,22 @@ class _CartaoLicenca extends StatelessWidget {
     }
 
     switch (acao) {
+      case 'meses':
+        var meses = 1;
+        final ok = await showDialog<bool>(
+          context: context,
+          builder: (ctx) => StatefulBuilder(
+            builder: (ctx, mudar) => AlertDialog(
+              title: const Text('Esticar o prazo'),
+              content: ContadorMeses(meses: meses, aoMudar: (v) => mudar(() => meses = v)),
+              actions: [
+                TextButton(onPressed: () => Navigator.pop(ctx, false), child: const Text('Voltar')),
+                FilledButton(onPressed: () => Navigator.pop(ctx, true), child: const Text('Esticar')),
+              ],
+            ),
+          ),
+        );
+        if (ok == true) await fazer(() => c.prazoEmMeses(l.chave, meses), 'Prazo esticado. O app renova sozinho.');
       case '+30':
       case '+15':
         final dias = acao == '+30' ? 30 : 15;
