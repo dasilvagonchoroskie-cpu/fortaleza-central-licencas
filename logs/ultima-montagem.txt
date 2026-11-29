@@ -1,4 +1,4 @@
-Montagem 23 | branch relogio-seguro | commit bb214c717f287387944709836dff3d6ad922b949
+Montagem 25 | branch relogio-seguro | commit aebda1dc59776b0266facabfb0363fb99100a74f
 pacote: success | central: success | emulador: success
 Android 14
 === 1) 2.3 e depois 3.0 por cima ===
@@ -7,16 +7,16 @@ Starting: Intent { cmp=br.com.fortalezadigitalsecurity.licencas/.MainActivity }
 Status: ok
 LaunchState: COLD
 Activity: br.com.fortalezadigitalsecurity.licencas/.MainActivity
-TotalTime: 3606
-WaitTime: 3613
+TotalTime: 2694
+WaitTime: 2703
 Complete
 Success
 Starting: Intent { cmp=br.com.fortalezadigitalsecurity.licencas/.MainActivity }
 Status: ok
 LaunchState: COLD
 Activity: br.com.fortalezadigitalsecurity.licencas/.MainActivity
-TotalTime: 3218
-WaitTime: 3263
+TotalTime: 1554
+WaitTime: 1586
 Complete
 1-por-cima-da-2.3: ABERTA (processo vivo)
 === 2) instalacao do zero ===
@@ -25,16 +25,16 @@ Starting: Intent { cmp=br.com.fortalezadigitalsecurity.licencas/.MainActivity }
 Status: ok
 LaunchState: COLD
 Activity: br.com.fortalezadigitalsecurity.licencas/.MainActivity
-TotalTime: 1975
-WaitTime: 1977
+TotalTime: 995
+WaitTime: 1005
 Complete
 2-do-zero: ABERTA (processo vivo)
 Starting: Intent { cmp=br.com.fortalezadigitalsecurity.licencas/.MainActivity }
 Status: ok
 LaunchState: COLD
 Activity: br.com.fortalezadigitalsecurity.licencas/.MainActivity
-TotalTime: 1409
-WaitTime: 1438
+TotalTime: 933
+WaitTime: 954
 Complete
 3-segunda-abertura: ABERTA (processo vivo)
 resultado: OK
@@ -114,7 +114,7 @@ Try `flutter pub outdated` for more information.
 Upgrading analysis_options.yaml to exclude build and platform directories.
 === analise do pacote ===
 Analyzing fortaleza_licenca...                                  
-No issues found! (ran in 6.0s)
+No issues found! (ran in 8.6s)
 === testes do pacote ===
 ::group::✅ Passing tests
 ✅ /home/runner/work/fortaleza-central-licencas/fortaleza-central-licencas/pacote/fortaleza_licenca/test/textos_e_assinatura_test.dart: codigo do aparelho (igual ao taximetro desde a versao 1) mesma conta do taximetro: o codigo de quem ja usa nao muda
@@ -127,23 +127,23 @@ No issues found! (ran in 6.0s)
 ✅ /home/runner/work/fortaleza-central-licencas/fortaleza-central-licencas/pacote/fortaleza_licenca/test/textos_e_assinatura_test.dart: chave digitada ou colada formata enquanto digita
 ✅ /home/runner/work/fortaleza-central-licencas/fortaleza-central-licencas/pacote/fortaleza_licenca/test/textos_e_assinatura_test.dart: WhatsApp e textos normaliza o numero como o servidor
 ✅ /home/runner/work/fortaleza-central-licencas/fortaleza-central-licencas/pacote/fortaleza_licenca/test/textos_e_assinatura_test.dart: WhatsApp e textos mostra bonito
-✅ /home/runner/work/fortaleza-central-licencas/fortaleza-central-licencas/pacote/fortaleza_licenca/test/textos_e_assinatura_test.dart: assinatura liberacao antiga de VERDADE (chave do servidor) confere
-✅ /home/runner/work/fortaleza-central-licencas/fortaleza-central-licencas/pacote/fortaleza_licenca/test/textos_e_assinatura_test.dart: assinatura liberacao antiga nao serve em outro aparelho nem com outro prazo
-✅ /home/runner/work/fortaleza-central-licencas/fortaleza-central-licencas/pacote/fortaleza_licenca/test/textos_e_assinatura_test.dart: assinatura liberacao nova (FDS2) confere com a chave do servidor que assinou
-✅ /home/runner/work/fortaleza-central-licencas/fortaleza-central-licencas/pacote/fortaleza_licenca/test/textos_e_assinatura_test.dart: assinatura liberacao nova nao vale em outro aparelho, outro app ou adulterada
-✅ /home/runner/work/fortaleza-central-licencas/fortaleza-central-licencas/pacote/fortaleza_licenca/test/textos_e_assinatura_test.dart: assinatura assinatura de outra chave (ex.: um servidor falso) nao vale
-✅ /home/runner/work/fortaleza-central-licencas/fortaleza-central-licencas/pacote/fortaleza_licenca/test/textos_e_assinatura_test.dart: assinatura lixo no lugar da assinatura nao quebra
-✅ /home/runner/work/fortaleza-central-licencas/fortaleza-central-licencas/pacote/fortaleza_licenca/test/textos_e_assinatura_test.dart: assinatura guarda e le de volta igualzinho
 ✅ /home/runner/work/fortaleza-central-licencas/fortaleza-central-licencas/pacote/fortaleza_licenca/test/controle_test.dart: aparelho novo: pergunta ao servidor e fica na tela de pedido
 ✅ /home/runner/work/fortaleza-central-licencas/fortaleza-central-licencas/pacote/fortaleza_licenca/test/controle_test.dart: pedido -> codigo de verificacao -> Central libera -> app abre sozinho
 ✅ /home/runner/work/fortaleza-central-licencas/fortaleza-central-licencas/pacote/fortaleza_licenca/test/controle_test.dart: pedido com nome ou WhatsApp ruim nem vai ao servidor
+✅ /home/runner/work/fortaleza-central-licencas/fortaleza-central-licencas/pacote/fortaleza_licenca/test/textos_e_assinatura_test.dart: assinatura liberacao antiga de VERDADE (chave do servidor) confere
 ✅ /home/runner/work/fortaleza-central-licencas/fortaleza-central-licencas/pacote/fortaleza_licenca/test/controle_test.dart: liberado abre SEM internet e nao pergunta de novo antes de 6 horas
 ✅ /home/runner/work/fortaleza-central-licencas/fortaleza-central-licencas/pacote/fortaleza_licenca/test/controle_test.dart: depois de 6 horas, renova em silencio (sem atrapalhar)
+✅ /home/runner/work/fortaleza-central-licencas/fortaleza-central-licencas/pacote/fortaleza_licenca/test/textos_e_assinatura_test.dart: assinatura liberacao antiga nao serve em outro aparelho nem com outro prazo
 ✅ /home/runner/work/fortaleza-central-licencas/fortaleza-central-licencas/pacote/fortaleza_licenca/test/controle_test.dart: sem internet na renovacao: continua liberado
+✅ /home/runner/work/fortaleza-central-licencas/fortaleza-central-licencas/pacote/fortaleza_licenca/test/textos_e_assinatura_test.dart: assinatura liberacao nova (FDS2) confere com a chave do servidor que assinou
 ✅ /home/runner/work/fortaleza-central-licencas/fortaleza-central-licencas/pacote/fortaleza_licenca/test/controle_test.dart: erro do servidor nunca trava quem esta liberado
 ✅ /home/runner/work/fortaleza-central-licencas/fortaleza-central-licencas/pacote/fortaleza_licenca/test/controle_test.dart: reinstalou ou perdeu os dados: o servidor devolve a liberacao sozinho
 ✅ /home/runner/work/fortaleza-central-licencas/fortaleza-central-licencas/pacote/fortaleza_licenca/test/controle_test.dart: liberacao copiada para OUTRO celular nao abre
+✅ /home/runner/work/fortaleza-central-licencas/fortaleza-central-licencas/pacote/fortaleza_licenca/test/textos_e_assinatura_test.dart: assinatura liberacao nova nao vale em outro aparelho, outro app ou adulterada
 ✅ /home/runner/work/fortaleza-central-licencas/fortaleza-central-licencas/pacote/fortaleza_licenca/test/controle_test.dart: liberacao adulterada (prazo esticado) nao abre
+✅ /home/runner/work/fortaleza-central-licencas/fortaleza-central-licencas/pacote/fortaleza_licenca/test/textos_e_assinatura_test.dart: assinatura assinatura de outra chave (ex.: um servidor falso) nao vale
+✅ /home/runner/work/fortaleza-central-licencas/fortaleza-central-licencas/pacote/fortaleza_licenca/test/textos_e_assinatura_test.dart: assinatura lixo no lugar da assinatura nao quebra
+✅ /home/runner/work/fortaleza-central-licencas/fortaleza-central-licencas/pacote/fortaleza_licenca/test/textos_e_assinatura_test.dart: assinatura guarda e le de volta igualzinho
 ✅ /home/runner/work/fortaleza-central-licencas/fortaleza-central-licencas/pacote/fortaleza_licenca/test/controle_test.dart: 90 dias sem internet: pede para ligar a internet uma vez
 ✅ /home/runner/work/fortaleza-central-licencas/fortaleza-central-licencas/pacote/fortaleza_licenca/test/controle_test.dart: relogio do celular voltado para tras: nao vale sem internet
 ✅ /home/runner/work/fortaleza-central-licencas/fortaleza-central-licencas/pacote/fortaleza_licenca/test/controle_test.dart: servidor bloqueia com o app em uso: nao derruba a tela, trava na proxima abertura
@@ -158,13 +158,16 @@ No issues found! (ran in 6.0s)
 ✅ /home/runner/work/fortaleza-central-licencas/fortaleza-central-licencas/pacote/fortaleza_licenca/test/controle_test.dart: taximetro 3.1 (liberacao antiga) bloqueio da Central vale mesmo para quem tinha a liberacao antiga
 ✅ /home/runner/work/fortaleza-central-licencas/fortaleza-central-licencas/pacote/fortaleza_licenca/test/controle_test.dart: taximetro 3.1 (liberacao antiga) chave comprida do gerador de reserva ativa sem internet
 ✅ /home/runner/work/fortaleza-central-licencas/fortaleza-central-licencas/pacote/fortaleza_licenca/test/controle_test.dart: taximetro 3.1 (liberacao antiga) chave comprida de outro aparelho e recusada
+✅ /home/runner/work/fortaleza-central-licencas/fortaleza-central-licencas/pacote/fortaleza_licenca/test/controle_test.dart: hora do servidor corrige data adiantada guardada antes
+✅ /home/runner/work/fortaleza-central-licencas/fortaleza-central-licencas/pacote/fortaleza_licenca/test/controle_test.dart: conferirPrazo nao derruba quem tem licenca vitalicia
+✅ /home/runner/work/fortaleza-central-licencas/fortaleza-central-licencas/pacote/fortaleza_licenca/test/controle_test.dart: vence com o app aberto e sem internet: bloqueia na hora e continua bloqueado
 ✅ /home/runner/work/fortaleza-central-licencas/fortaleza-central-licencas/pacote/fortaleza_licenca/test/portao_test.dart: cliente pede liberacao, ve o codigo e o app abre quando a Central libera
 ✅ /home/runner/work/fortaleza-central-licencas/fortaleza-central-licencas/pacote/fortaleza_licenca/test/portao_test.dart: aparelho liberado abre direto no app
 ✅ /home/runner/work/fortaleza-central-licencas/fortaleza-central-licencas/pacote/fortaleza_licenca/test/portao_test.dart: portao desligado (versao da Play Store) abre direto
 ✅ /home/runner/work/fortaleza-central-licencas/fortaleza-central-licencas/pacote/fortaleza_licenca/test/portao_test.dart: teste gratis aparece e libera na hora
 ✅ /home/runner/work/fortaleza-central-licencas/fortaleza-central-licencas/pacote/fortaleza_licenca/test/portao_test.dart: sem internet mostra o aviso
 ::endgroup::
-🎉 46 tests passed.
+🎉 49 tests passed.
 
 Resolving dependencies...
 Downloading packages...
@@ -240,7 +243,7 @@ Changed 67 dependencies!
 Try `flutter pub outdated` for more information.
 === analise da Central ===
 Analyzing fortaleza-central-licencas...                         
-No issues found! (ran in 6.3s)
+No issues found! (ran in 7.5s)
 === testes da Central ===
 ::group::✅ Passing tests
 ✅ textos WhatsApp
@@ -254,7 +257,7 @@ No issues found! (ran in 6.3s)
 ✅ tela de pedidos: ve o codigo, escolhe 30 dias e libera
 ::endgroup::
 🎉 9 tests passed.
-=== compilacao (codigo 1023) ===
+=== compilacao (codigo 1025) ===
 Running Gradle task 'assembleRelease'...                        
 Loading package information...                                                  
 Loading local repository...                                                     
@@ -356,7 +359,7 @@ Installing CMake 3.22.1 in /usr/local/lib/android/sdk/cmake/3.22.1
 "Install CMake 3.22.1 v.3.22.1" complete.
 "Install CMake 3.22.1 v.3.22.1" finished.
 Caught exception: Already watching path: /home/runner/work/fortaleza-central-licencas/fortaleza-central-licencas/android
-Running Gradle task 'assembleRelease'...                          221.9s
+Running Gradle task 'assembleRelease'...                          239.0s
 ✓ Built build/app/outputs/flutter-apk/app-release.apk (24.8MB)
-package: name='br.com.fortalezadigitalsecurity.licencas' versionCode='1023' versionName='3.1.0' platformBuildVersionName='16' platformBuildVersionCode='36' compileSdkVersion='36' compileSdkVersionCodename='16'
+package: name='br.com.fortalezadigitalsecurity.licencas' versionCode='1025' versionName='3.1.0' platformBuildVersionName='16' platformBuildVersionCode='36' compileSdkVersion='36' compileSdkVersionCodename='16'
 Chave e pacote conferidos: instala por cima da Central 2.x.
