@@ -44,6 +44,11 @@ class MainActivity : FlutterActivity() {
                         resultado.success(null)
                     }
                     "testar" -> resultado.success(AvisosJob.testar(applicationContext))
+                    "diagnostico" -> resultado.success(AvisosJob.diagnostico(applicationContext))
+                    "abrirConfigNotificacao" -> {
+                        abrirConfigNotificacao()
+                        resultado.success(null)
+                    }
                     "pedirIsencaoBateria" -> {
                         pedirIsencaoBateria()
                         resultado.success(null)
@@ -51,6 +56,27 @@ class MainActivity : FlutterActivity() {
                     else -> resultado.notImplemented()
                 }
             }
+    }
+
+    /** Abre a tela do Android onde se liga o pop-up e o som do aviso de pedido. */
+    private fun abrirConfigNotificacao() {
+        try {
+            AvisosJob.garantirCanal(applicationContext)
+            if (Build.VERSION.SDK_INT >= 26) {
+                startActivity(
+                    Intent(Settings.ACTION_CHANNEL_NOTIFICATION_SETTINGS)
+                        .putExtra(Settings.EXTRA_APP_PACKAGE, packageName)
+                        .putExtra(Settings.EXTRA_CHANNEL_ID, AvisosJob.CANAL_ALERTA),
+                )
+            } else {
+                startActivity(Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.parse("package:$packageName")))
+            }
+        } catch (_: Exception) {
+            try {
+                startActivity(Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.parse("package:$packageName")))
+            } catch (_: Exception) {
+            }
+        }
     }
 
     /** Pede para o Android parar de "economizar" o monitor (entrega mais firme). */
