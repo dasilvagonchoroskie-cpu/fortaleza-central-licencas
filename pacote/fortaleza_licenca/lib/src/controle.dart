@@ -258,6 +258,15 @@ class ControleLicenca extends ChangeNotifier {
     ].join('\n');
   }
 
+  /// Pagina de assinatura no site. Os dados vao depois do '#', que o
+  /// navegador nao manda para o servidor do site.
+  Uri? get linkAssinatura {
+    final aparelho = codigoAparelho;
+    if (aparelho == null || infoApp.mensalidade <= 0) return null;
+    return Uri.parse('https://fortalezadigitalsecurity.com.br/assinar/'
+        '#app=${Uri.encodeComponent(config.appId)}&aparelho=${Uri.encodeComponent(aparelho)}');
+  }
+
   /// Abre a conversa com quem vende, com a mensagem escrita.
   Uri get linkWhatsApp {
     final numero = contatoWhatsapp.replaceAll(RegExp(r'\D'), '');
